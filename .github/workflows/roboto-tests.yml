@@ -32,6 +32,9 @@ jobs:
       - name: Ejecutar pruebas de UI (con navegador via xvfb)
         run: xvfb-run --auto-servernum robot --outputdir resultados/ui ui
 
+      - name: Ejecutar suite de regresion (API + UI)
+        run: xvfb-run --auto-servernum robot --outputdir resultados/regresion 07_regresion_completa.robot
+
       - name: Publicar resultados como artefacto
         if: always()
         uses: actions/upload-artifact@v4
