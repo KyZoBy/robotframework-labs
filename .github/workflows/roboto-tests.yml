@@ -1,29 +1,37 @@
 name: Robot Framework CI
- 
+
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
- 
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout del código
         uses: actions/checkout@v4
- 
+
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
- 
+
       - name: Instalar dependencias
         run: pip install -r requirements.txt
- 
+
+      - name: Instalar Chrome y pantalla virtual (xvfb)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable xvfb
+
       - name: Ejecutar pruebas de API
-        run: robot --outputdir resultados api
- 
+        run: robot --outputdir resultados/api api
+
+      - name: Ejecutar pruebas de UI (con navegador via xvfb)
+        run: xvfb-run --auto-servernum robot --outputdir resultados/ui ui
+
       - name: Publicar resultados como artefacto
         if: always()
         uses: actions/upload-artifact@v4
