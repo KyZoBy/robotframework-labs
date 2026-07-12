@@ -1,6 +1,6 @@
 *** Settings ***
 Library     SeleniumLibrary
-Resource    login_page.resource
+Resource    ../login_page.resource
 Suite Setup       Abrir Sitio En Incognito
 Suite Teardown    Close Browser
 Test Template     Validar Intento De Login
