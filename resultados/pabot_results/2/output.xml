@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.7 on win32)" generated="2026-07-12T02:44:57.295722" rpa="false" schemaversion="5">
+<suite id="s1" name="Suites">
+<suite id="s1-s1" name="Ui" source="C:\Users\elpap\robotframework-labs\ui">
+<suite id="s1-s1-s1" name="05 Login Dtt" source="C:\Users\elpap\robotframework-labs\ui\05_login_dtt.robot">
+<kw name="Abrir Sitio En Incognito" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-12T02:44:57.600284" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001BB27A01BE0&gt;</msg>
+<var>${options}</var>
+<arg>__import__('selenium.webdriver', fromlist=['ChromeOptions']).ChromeOptions()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-12T02:44:57.598191" elapsed="0.002126"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--incognito</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-07-12T02:44:57.600423" elapsed="0.000196"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:57.600849" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com'.</msg>
+<arg>https://www.saucedemo.com</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:57.600702" elapsed="1.310878"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:57.597755" elapsed="1.313966"/>
+</kw>
+<test id="s1-s1-s1-t1" name="Usuario estandar" line="9">
+<kw name="Validar Intento De Login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.912819" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>https://www.saucedemo.com</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.912722" elapsed="0.028698"/>
+</kw>
+<kw name="Ingresar Credenciales">
+<msg time="2026-07-12T02:44:58.942785" level="FAIL">No keyword with name 'Ingresar Credenciales' found.</msg>
+<arg>${usuario}</arg>
+<arg>${clave}</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.942721" elapsed="0.000120">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<if>
+<branch type="IF" condition="'${resultado}' == 'exito'">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.943059" elapsed="0.000019"/>
+</kw>
+<kw name="Agregar Producto Al Carrito">
+<status status="NOT RUN" start="2026-07-12T02:44:58.943197" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.942955" elapsed="0.000280"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:h3[data-test='error']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.943324" elapsed="0.000014"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.943266" elapsed="0.000095"/>
+</branch>
+<status status="NOT RUN" start="2026-07-12T02:44:58.942928" elapsed="0.000451"/>
+</if>
+<arg>standard_user</arg>
+<arg>secret_sauce</arg>
+<arg>exito</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.912373" elapsed="0.031094">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:58.911802" elapsed="0.031809">No keyword with name 'Ingresar Credenciales' found.</status>
+</test>
+<test id="s1-s1-s1-t2" name="Usuario bloqueado" line="10">
+<kw name="Validar Intento De Login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.944376" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>https://www.saucedemo.com</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.944307" elapsed="0.020495"/>
+</kw>
+<kw name="Ingresar Credenciales">
+<msg time="2026-07-12T02:44:58.966212" level="FAIL">No keyword with name 'Ingresar Credenciales' found.</msg>
+<arg>${usuario}</arg>
+<arg>${clave}</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.966146" elapsed="0.000111">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<if>
+<branch type="IF" condition="'${resultado}' == 'exito'">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966493" elapsed="0.000026"/>
+</kw>
+<kw name="Agregar Producto Al Carrito">
+<status status="NOT RUN" start="2026-07-12T02:44:58.966689" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966373" elapsed="0.000372"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:h3[data-test='error']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966874" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966783" elapsed="0.000144"/>
+</branch>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966349" elapsed="0.000597"/>
+</if>
+<arg>locked_out_user</arg>
+<arg>secret_sauce</arg>
+<arg>error</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.944133" elapsed="0.022923">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:58.943835" elapsed="0.023444">No keyword with name 'Ingresar Credenciales' found.</status>
+</test>
+<test id="s1-s1-s1-t3" name="Clave incorrecta" line="11">
+<kw name="Validar Intento De Login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.968109" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>https://www.saucedemo.com</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.968038" elapsed="0.021378"/>
+</kw>
+<kw name="Ingresar Credenciales">
+<msg time="2026-07-12T02:44:58.991874" level="FAIL">No keyword with name 'Ingresar Credenciales' found.</msg>
+<arg>${usuario}</arg>
+<arg>${clave}</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.991758" elapsed="0.000202">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<if>
+<branch type="IF" condition="'${resultado}' == 'exito'">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992227" elapsed="0.000027"/>
+</kw>
+<kw name="Agregar Producto Al Carrito">
+<status status="NOT RUN" start="2026-07-12T02:44:58.992381" elapsed="0.000021"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992117" elapsed="0.000306"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:h3[data-test='error']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992508" elapsed="0.000015"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992449" elapsed="0.000096"/>
+</branch>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992084" elapsed="0.000477"/>
+</if>
+<arg>standard_user</arg>
+<arg>clave_invalida</arg>
+<arg>error</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.967834" elapsed="0.024801">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:58.967491" elapsed="0.025266">No keyword with name 'Ingresar Credenciales' found.</status>
+</test>
+<test id="s1-s1-s1-t4" name="Usuario vacio" line="12">
+<kw name="Validar Intento De Login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.994014" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>https://www.saucedemo.com</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.993710" elapsed="0.024133"/>
+</kw>
+<kw name="Ingresar Credenciales">
+<msg time="2026-07-12T02:44:59.019324" level="FAIL">No keyword with name 'Ingresar Credenciales' found.</msg>
+<arg>${usuario}</arg>
+<arg>${clave}</arg>
+<status status="FAIL" start="2026-07-12T02:44:59.019251" elapsed="0.000120">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<if>
+<branch type="IF" condition="'${resultado}' == 'exito'">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019578" elapsed="0.000021"/>
+</kw>
+<kw name="Agregar Producto Al Carrito">
+<status status="NOT RUN" start="2026-07-12T02:44:59.019716" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019480" elapsed="0.000274"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:h3[data-test='error']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019877" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019788" elapsed="0.000151"/>
+</branch>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019461" elapsed="0.000499"/>
+</if>
+<arg>${EMPTY}</arg>
+<arg>secret_sauce</arg>
+<arg>error</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.993198" elapsed="0.026850">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:58.992912" elapsed="0.027281">No keyword with name 'Ingresar Credenciales' found.</status>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-12T02:44:59.020665" elapsed="2.105107"/>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:57.329525" elapsed="3.796413"/>
+</suite>
+<status status="FAIL" start="2026-07-12T02:44:57.328225" elapsed="3.798725"/>
+</suite>
+<status status="FAIL" start="2026-07-12T02:44:57.297418" elapsed="3.829985"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="4" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Suites" id="s1" pass="0" fail="4" skip="0">Suites</stat>
+<stat name="Ui" id="s1-s1" pass="0" fail="4" skip="0">Suites.Ui</stat>
+<stat name="05 Login Dtt" id="s1-s1-s1" pass="0" fail="4" skip="0">Suites.Ui.05 Login Dtt</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-07-12T02:44:57.597061" level="ERROR">Error in file 'C:\Users\elpap\robotframework-labs\ui\05_login_dtt.robot' on line 3: Resource file 'login_page.resource' does not exist.</msg>
+</errors>
+</robot>

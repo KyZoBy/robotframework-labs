@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.7 on win32)" generated="2026-07-12T02:44:55.132738" rpa="false" schemaversion="5">
+<suite id="s1" name="Suites">
+<suite id="s1-s1" name="Ui" source="C:\Users\elpap\robotframework-labs\ui">
+<suite id="s1-s1-s1" name="04 Login" source="C:\Users\elpap\robotframework-labs\ui\04_login.robot">
+<test id="s1-s1-s1-t1" name="Login Exitoso Con Usuario Valido" line="9">
+<kw name="Abrir Sitio Swag Labs">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:55.453868" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.453696" elapsed="3.247500"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.701414" elapsed="0.037194"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:55.453240" elapsed="3.285590"/>
+</kw>
+<kw name="Iniciar Sesion">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.740756" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${usuario}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.739885" elapsed="0.093359"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.833709" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-07-12T02:44:58.859719" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${clave}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.833458" elapsed="0.076857"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.910919" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.910588" elapsed="0.129957"/>
+</kw>
+<arg>standard_user</arg>
+<arg>secret_sauce</arg>
+<status status="PASS" start="2026-07-12T02:44:58.739331" elapsed="0.301367"/>
+</kw>
+<kw name="Verificar Login Exitoso">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-12T02:44:59.041183" elapsed="0.013560"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-12T02:45:02.056184" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-12T02:44:59.055071" elapsed="3.001210"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:59.040906" elapsed="3.015454"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-12T02:45:02.056535" elapsed="2.130308"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:55.452786" elapsed="8.734221"/>
+</test>
+<test id="s1-s1-s1-t2" name="Login Fallido Con Usuario Bloqueado" line="15">
+<kw name="Abrir Sitio Swag Labs">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:04.187920" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:45:04.187785" elapsed="1.689812"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-12T02:45:05.877881" elapsed="0.041400"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:45:04.187621" elapsed="1.731816"/>
+</kw>
+<kw name="Iniciar Sesion">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:05.920320" level="INFO">Typing text 'locked_out_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${usuario}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:45:05.920037" elapsed="0.092415"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:06.012949" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-07-12T02:45:06.044475" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${clave}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:45:06.012640" elapsed="0.080799"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:06.093973" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:45:06.093682" elapsed="0.076544"/>
+</kw>
+<arg>locked_out_user</arg>
+<arg>secret_sauce</arg>
+<status status="PASS" start="2026-07-12T02:45:05.919700" elapsed="0.250624"/>
+</kw>
+<kw name="Verificar Mensaje De Error">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:06.188564" level="INFO">Element 'css:h3[data-test='error']' is displayed.</msg>
+<arg>css:h3[data-test='error']</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-12T02:45:06.170682" elapsed="0.017977"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-12T02:45:09.189509" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-12T02:45:06.188795" elapsed="3.000924"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:45:06.170477" elapsed="3.019390"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-12T02:45:09.190348" elapsed="2.198443"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:45:04.187336" elapsed="7.201583"/>
+</test>
+<status status="PASS" start="2026-07-12T02:44:55.168005" elapsed="16.221430"/>
+</suite>
+<status status="PASS" start="2026-07-12T02:44:55.166569" elapsed="16.223368"/>
+</suite>
+<status status="PASS" start="2026-07-12T02:44:55.134606" elapsed="16.255664"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Suites" id="s1" pass="2" fail="0" skip="0">Suites</stat>
+<stat name="Ui" id="s1-s1" pass="2" fail="0" skip="0">Suites.Ui</stat>
+<stat name="04 Login" id="s1-s1-s1" pass="2" fail="0" skip="0">Suites.Ui.04 Login</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

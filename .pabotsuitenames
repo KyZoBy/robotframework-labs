@@ -1,0 +1,7 @@
+datasources:bdc705d6bfb3069a3ea481f107f8b0e00187ca50
+commandlineoptions:9f8598a690c7367accf83ead504756ddd374acc9
+suitesfrom:no-suites-from-option
+file:de52eca8e53ba8241c3cc4a524727340df2bc2db
+--suite Suites.Api.06 Api Tests
+--suite Suites.Ui.04 Login
+--suite Suites.Ui.05 Login Dtt

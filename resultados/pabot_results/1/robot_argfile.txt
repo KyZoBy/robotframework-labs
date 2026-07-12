@@ -1,0 +1,18 @@
+--name Suites
+--suite Suites.Ui.04 Login
+--variable CALLER_ID:0c57b832fa7746a68e64bfe27d58ef45
+--variable PABOTLIBURI:127.0.0.1:8270
+--variable PABOTEXECUTIONPOOLID:1
+--variable PABOTISLASTEXECUTIONINPOOL:0
+--variable PABOTNUMBEROFPROCESSES:2
+--variable PABOTQUEUEINDEX:1
+--variable PABOTLASTLEVEL:Suites.Ui.04 Login
+--outputdir resultados\pabot_results\1
+--output output.xml
+--log NONE
+--report NONE
+--xunit NONE
+--consolecolors off
+--consolemarkers off
+api
+ui

@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Rebot 7.4.2 (Python 3.13.7 on win32)" generated="2026-07-12T02:45:11.659420" rpa="false" schemaversion="5">
+<suite id="s1" name="Suites">
+<suite id="s1-s1" name="Api" source="C:\Users\elpap\robotframework-labs\api">
+<suite id="s1-s1-s1" name="06 Api Tests" source="C:\Users\elpap\robotframework-labs\api\06_api_tests.robot">
+<kw name="Preparar Headers" type="SETUP">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-07-12T02:44:55.289254" level="INFO">${headers} = {}</msg>
+<var>${headers}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.289038" elapsed="0.000241"/>
+</kw>
+<if>
+<branch type="IF" condition="'${API_KEY}' != ''">
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=${API_KEY}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.289693" elapsed="0.000248"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:55.289539" elapsed="0.000438"/>
+</branch>
+<status status="PASS" start="2026-07-12T02:44:55.289518" elapsed="0.000492"/>
+</if>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-07-12T02:44:55.290421" level="INFO">${headers} = {'x-api-key': 'free_user_3GOPhhDpwgnHEErHYexYHuqXpYN'}</msg>
+<arg>${headers}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.290115" elapsed="0.000347"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:55.288469" elapsed="0.002053"/>
+</kw>
+<test id="s1-s1-s1-t1" name="Obtener Lista De Usuarios" line="12">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-07-12T02:44:55.291072" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in/api, headers={'x-api-key': 'free_user_3GOPhhDpwgnHEErHYexYHuqXpYN'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-07-12T02:44:55.290886" elapsed="0.000342"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-07-12T02:44:55.844612" level="INFO">GET Request : url=https://reqres.in/api/users?page=2 
+ path_url=/api/users?page=2 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'free_user_3GOPhhDpwgnHEErHYexYHuqXpYN'} 
+ body=None 
+ </msg>
+<msg time="2026-07-12T02:44:55.844778" level="INFO">GET Response : url=https://reqres.in/api/users?page=2 
+ status=200, reason=OK 
+ headers={'Date': 'Sun, 12 Jul 2026 07:44:56 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=14400, s-maxage=60', 'Cdn-Cache-Control': 'max-age=60', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Etag': 'W/"5f7-gJiYqcwcxD7jRj00kOp90HWgPMY"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '20', 'Ratelimit-Policy': '20;w=60', 'Ratelimit-Remaining': '19', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=7ggAg2vhLCW3%2BuZiUw6L2wBwvNJaqzWsi7LeQ6Bvag0%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1783840353"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=7ggAg2vhLCW3%2BuZiUw6L2wBwvNJaqzWsi7LeQ6Bvag0%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1783840353"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '250', 'X-Ratelimit-Remaining': '249', 'X-Ratelimit-Reset': '1783900800', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Build with your own data, not fixtures - app.reqres.in/dashboard', 'X-Reqres-Trial': 'true', 'X-Reqres-Trial-Days-Remaining': '14', 'X-Reqres-Trial-Expires': '2026-07-26T07:02:42.923Z', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': '9fa8805c-7847-df81-7684-91d5a9ee9857', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'Cf-Cache-Status': 'REVALIDATED', 'Content-Encoding': 'gzip', 'CF-RAY': 'a19e6ceecdaf1a43-PTY'} 
+ body={"page":2,"per_page":6,"total":12,"total_pages":2,"data":[{"id":7,"email":"michael.lawson@reqres.in","first_name":"Michael","last_name":"Lawson","avatar":"https://reqres.in/img/faces/7-image.jpg"},{"id":8,"email":"lindsay.ferguson@reqres.in","first_name":"Lindsay","last_name":"Ferguson","avatar":"https://reqres.in/img/faces/8-image.jpg"},{"id":9,"email":"tobias.funke@reqres.in","first_name":"Tobias","last_name":"Funke","avatar":"https://reqres.in/img/faces/9-image.jpg"},{"id":10,"email":"byron.fields@reqres.in","first_name":"Byron","last_name":"Fields","avatar":"https://reqres.in/img/faces/10-image.jpg"},{"id":11,"email":"george.edwards@reqres.in","first_name":"George","last_name":"Edwards","avatar":"https://reqres.in/img/faces/11-image.jpg"},{"id":12,"email":"rachel.howell@reqres.in","first_name":"Rachel","last_name":"Howell","avatar":"https://reqres.in/img/faces/12-image.jpg"}],"support":{"url":"https://benhowdle.im/first-cto-playbook?utm_source=reqres&amp;utm_medium=json&amp;utm_campaign=referral","text":"Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO."},"_meta":{"powered_by":"ReqRes","docs_url":"https://app.reqres.in/documentation","upgrade_url":"https://app.reqres.in/upgrade","example_url":"https://app.reqres.in/examples/notes-app","variant":"v1_a","message":"Your data persists here. Add auth, logs, and custom schemas to build a real backend.","cta":{"label":"See example app","url":"https://app.reqres.in/examples/notes-app"},"context":"legacy_success"}} 
+ </msg>
+<msg time="2026-07-12T02:44:55.844873" level="INFO">C:\Users\elpap\robotframework-labs\venv\Lib\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'reqres.in'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-07-12T02:44:55.845016" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>url=/users</arg>
+<arg>params=page=2</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.291305" elapsed="0.553736"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.845209" elapsed="0.000471"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:55.290587" elapsed="0.555167"/>
+</test>
+<test id="s1-s1-s1-t2" name="Crear Nuevo Usuario" line="17">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-07-12T02:44:55.846176" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in/api, headers={'x-api-key': 'free_user_3GOPhhDpwgnHEErHYexYHuqXpYN'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-07-12T02:44:55.846058" elapsed="0.000207"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-07-12T02:44:55.846647" level="INFO">&amp;{payload} = { name=Carlos | job=QA Engineer }</msg>
+<var>&amp;{payload}</var>
+<arg>name=Carlos</arg>
+<arg>job=QA Engineer</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.846429" elapsed="0.000232"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-07-12T02:44:56.427499" level="INFO">POST Request : url=https://reqres.in/api/users 
+ path_url=/api/users 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'free_user_3GOPhhDpwgnHEErHYexYHuqXpYN', 'Content-Length': '40', 'Content-Type': 'application/json'} 
+ body=b'{"name": "Carlos", "job": "QA Engineer"}' 
+ </msg>
+<msg time="2026-07-12T02:44:56.427614" level="INFO">POST Response : url=https://reqres.in/api/users 
+ status=201, reason=Created 
+ headers={'Date': 'Sun, 12 Jul 2026 07:44:57 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '495', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Etag': 'W/"1ef-yRmJASI83XqlJ1Yg439IJNVMjgk"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '20', 'Ratelimit-Policy': '20;w=60', 'Ratelimit-Remaining': '19', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=B%2B2ig5ufFspCHn1bc%2BDVzvk%2Br%2FolWn3DcMLe%2BO%2Fcf0g%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1783842297"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=B%2B2ig5ufFspCHn1bc%2BDVzvk%2Br%2FolWn3DcMLe%2BO%2Fcf0g%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1783842297"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '250', 'X-Ratelimit-Remaining': '245', 'X-Ratelimit-Reset': '1783900800', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Generate a complete backend from a description - app.reqres.in/dashboard', 'X-Reqres-Trial': 'true', 'X-Reqres-Trial-Days-Remaining': '14', 'X-Reqres-Trial-Expires': '2026-07-26T07:02:42.923Z', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': 'f8ffde40-1d0d-23ad-2390-57cdd77a15b9', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'Cf-Cache-Status': 'DYNAMIC', 'CF-RAY': 'a19e6cf20ac01a4d-PTY'} 
+ body={"name":"Carlos","job":"QA Engineer","id":"332","createdAt":"2026-07-12T07:44:57.064Z","_meta":{"powered_by":"ReqRes","docs_url":"https://app.reqres.in/documentation","upgrade_url":"https://app.reqres.in/upgrade","example_url":"https://app.reqres.in/examples/notes-app","variant":"v1_a","message":"Your data persists here. Add auth, logs, and custom schemas to build a real backend.","cta":{"label":"See example app","url":"https://app.reqres.in/examples/notes-app"},"context":"legacy_success"}} 
+ </msg>
+<msg time="2026-07-12T02:44:56.427667" level="INFO">C:\Users\elpap\robotframework-labs\venv\Lib\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'reqres.in'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-07-12T02:44:56.427759" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>url=/users</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.846711" elapsed="0.581063"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-07-12T02:44:56.427908" elapsed="0.000145"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${response.json()}[name]</arg>
+<arg>Carlos</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-07-12T02:44:56.428111" elapsed="0.000599"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:55.845873" elapsed="0.582951"/>
+</test>
+<test id="s1-s1-s1-t3" name="Obtener Usuario Inexistente" line="24">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-07-12T02:44:56.429243" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in/api, headers={'x-api-key': 'free_user_3GOPhhDpwgnHEErHYexYHuqXpYN'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-07-12T02:44:56.429129" elapsed="0.000201"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-07-12T02:44:56.734694" level="INFO">GET Request : url=https://reqres.in/api/unknown/999 
+ path_url=/api/unknown/999 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'free_user_3GOPhhDpwgnHEErHYexYHuqXpYN'} 
+ body=None 
+ </msg>
+<msg time="2026-07-12T02:44:56.734810" level="INFO">GET Response : url=https://reqres.in/api/unknown/999 
+ status=404, reason=Not Found 
+ headers={'Date': 'Sun, 12 Jul 2026 07:44:57 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '2', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Etag': 'W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Origin-Agent-Cluster': '?1', 'Ratelimit-Limit': '100', 'Ratelimit-Policy': '100;w=60', 'Ratelimit-Remaining': '99', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=B%2B2ig5ufFspCHn1bc%2BDVzvk%2Br%2FolWn3DcMLe%2BO%2Fcf0g%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1783842297"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=B%2B2ig5ufFspCHn1bc%2BDVzvk%2Br%2FolWn3DcMLe%2BO%2Fcf0g%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1783842297"', 'Server': 'cloudflare', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Dns-Prefetch-Control': 'off', 'X-Download-Options': 'noopen', 'X-Frame-Options': 'DENY', 'X-Permitted-Cross-Domain-Policies': 'none', 'X-Powered-By': 'ReqRes.in - Deploy backends in 30 seconds', 'X-Ratelimit-Limit': '250', 'X-Ratelimit-Remaining': '244', 'X-Ratelimit-Reset': '1783900800', 'X-Reqres-Docs': 'https://reqres.in', 'X-Reqres-Message': 'This API is powered by ReqRes. Deploy your own backend in 30 seconds!', 'X-Reqres-Templates': 'https://app.reqres.in/templates', 'X-Reqres-Tip': 'Need more than /api/users? Build custom collections - app.reqres.in/dashboard', 'X-Reqres-Trial': 'true', 'X-Reqres-Trial-Days-Remaining': '14', 'X-Reqres-Trial-Expires': '2026-07-26T07:02:42.923Z', 'X-Reqres-Upgrade': 'https://app.reqres.in/upgrade', 'X-Request-Id': 'cb5150bb-6f66-5570-04db-1a203923a43b', 'X-Robots-Tag': 'noindex, nofollow', 'X-Xss-Protection': '0', 'Cf-Cache-Status': 'BYPASS', 'CF-RAY': 'a19e6cf5fc371a4e-PTY'} 
+ body={} 
+ </msg>
+<msg time="2026-07-12T02:44:56.734980" level="INFO">C:\Users\elpap\robotframework-labs\venv\Lib\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'reqres.in'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-07-12T02:44:56.735085" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>url=/unknown/999</arg>
+<arg>expected_status=404</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-07-12T02:44:56.429389" elapsed="0.305714"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>404</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-07-12T02:44:56.735223" elapsed="0.000153"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:56.428958" elapsed="0.306491"/>
+</test>
+<status status="PASS" start="2026-07-12T02:44:55.165000" elapsed="1.447000"/>
+</suite>
+<status status="PASS" start="2026-07-12T02:44:55.164000" elapsed="1.447000"/>
+</suite>
+<suite id="s1-s2" name="Ui" source="C:\Users\elpap\robotframework-labs\ui">
+<suite id="s1-s2-s1" name="04 Login" source="C:\Users\elpap\robotframework-labs\ui\04_login.robot">
+<test id="s1-s2-s1-t1" name="Login Exitoso Con Usuario Valido" line="9">
+<kw name="Abrir Sitio Swag Labs">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:55.453868" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:55.453696" elapsed="3.247500"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.701414" elapsed="0.037194"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:55.453240" elapsed="3.285590"/>
+</kw>
+<kw name="Iniciar Sesion">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.740756" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${usuario}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.739885" elapsed="0.093359"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.833709" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-07-12T02:44:58.859719" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${clave}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.833458" elapsed="0.076857"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.910919" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.910588" elapsed="0.129957"/>
+</kw>
+<arg>standard_user</arg>
+<arg>secret_sauce</arg>
+<status status="PASS" start="2026-07-12T02:44:58.739331" elapsed="0.301367"/>
+</kw>
+<kw name="Verificar Login Exitoso">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-12T02:44:59.041183" elapsed="0.013560"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-12T02:45:02.056184" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-12T02:44:59.055071" elapsed="3.001210"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:59.040906" elapsed="3.015454"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-12T02:45:02.056535" elapsed="2.130308"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:55.452786" elapsed="8.734221"/>
+</test>
+<test id="s1-s2-s1-t2" name="Login Fallido Con Usuario Bloqueado" line="15">
+<kw name="Abrir Sitio Swag Labs">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:04.187920" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:45:04.187785" elapsed="1.689812"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-12T02:45:05.877881" elapsed="0.041400"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:45:04.187621" elapsed="1.731816"/>
+</kw>
+<kw name="Iniciar Sesion">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:05.920320" level="INFO">Typing text 'locked_out_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${usuario}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:45:05.920037" elapsed="0.092415"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:06.012949" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-07-12T02:45:06.044475" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${clave}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:45:06.012640" elapsed="0.080799"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:06.093973" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-12T02:45:06.093682" elapsed="0.076544"/>
+</kw>
+<arg>locked_out_user</arg>
+<arg>secret_sauce</arg>
+<status status="PASS" start="2026-07-12T02:45:05.919700" elapsed="0.250624"/>
+</kw>
+<kw name="Verificar Mensaje De Error">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:45:06.188564" level="INFO">Element 'css:h3[data-test='error']' is displayed.</msg>
+<arg>css:h3[data-test='error']</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-12T02:45:06.170682" elapsed="0.017977"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-12T02:45:09.189509" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-12T02:45:06.188795" elapsed="3.000924"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:45:06.170477" elapsed="3.019390"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-12T02:45:09.190348" elapsed="2.198443"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:45:04.187336" elapsed="7.201583"/>
+</test>
+<status status="PASS" start="2026-07-12T02:44:55.168005" elapsed="16.221430"/>
+</suite>
+<suite id="s1-s2-s2" name="05 Login Dtt" source="C:\Users\elpap\robotframework-labs\ui\05_login_dtt.robot">
+<kw name="Abrir Sitio En Incognito" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-12T02:44:57.600284" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001BB27A01BE0&gt;</msg>
+<var>${options}</var>
+<arg>__import__('selenium.webdriver', fromlist=['ChromeOptions']).ChromeOptions()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-12T02:44:57.598191" elapsed="0.002126"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--incognito</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-07-12T02:44:57.600423" elapsed="0.000196"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:57.600849" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com'.</msg>
+<arg>https://www.saucedemo.com</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:57.600702" elapsed="1.310878"/>
+</kw>
+<status status="PASS" start="2026-07-12T02:44:57.597755" elapsed="1.313966"/>
+</kw>
+<test id="s1-s2-s2-t1" name="Usuario estandar" line="9">
+<kw name="Validar Intento De Login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.912819" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>https://www.saucedemo.com</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.912722" elapsed="0.028698"/>
+</kw>
+<kw name="Ingresar Credenciales">
+<msg time="2026-07-12T02:44:58.942785" level="FAIL">No keyword with name 'Ingresar Credenciales' found.</msg>
+<arg>${usuario}</arg>
+<arg>${clave}</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.942721" elapsed="0.000120">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<if>
+<branch type="IF" condition="'${resultado}' == 'exito'">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.943059" elapsed="0.000019"/>
+</kw>
+<kw name="Agregar Producto Al Carrito">
+<status status="NOT RUN" start="2026-07-12T02:44:58.943197" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.942955" elapsed="0.000280"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:h3[data-test='error']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.943324" elapsed="0.000014"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.943266" elapsed="0.000095"/>
+</branch>
+<status status="NOT RUN" start="2026-07-12T02:44:58.942928" elapsed="0.000451"/>
+</if>
+<arg>standard_user</arg>
+<arg>secret_sauce</arg>
+<arg>exito</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.912373" elapsed="0.031094">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:58.911802" elapsed="0.031809">No keyword with name 'Ingresar Credenciales' found.</status>
+</test>
+<test id="s1-s2-s2-t2" name="Usuario bloqueado" line="10">
+<kw name="Validar Intento De Login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.944376" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>https://www.saucedemo.com</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.944307" elapsed="0.020495"/>
+</kw>
+<kw name="Ingresar Credenciales">
+<msg time="2026-07-12T02:44:58.966212" level="FAIL">No keyword with name 'Ingresar Credenciales' found.</msg>
+<arg>${usuario}</arg>
+<arg>${clave}</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.966146" elapsed="0.000111">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<if>
+<branch type="IF" condition="'${resultado}' == 'exito'">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966493" elapsed="0.000026"/>
+</kw>
+<kw name="Agregar Producto Al Carrito">
+<status status="NOT RUN" start="2026-07-12T02:44:58.966689" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966373" elapsed="0.000372"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:h3[data-test='error']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966874" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966783" elapsed="0.000144"/>
+</branch>
+<status status="NOT RUN" start="2026-07-12T02:44:58.966349" elapsed="0.000597"/>
+</if>
+<arg>locked_out_user</arg>
+<arg>secret_sauce</arg>
+<arg>error</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.944133" elapsed="0.022923">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:58.943835" elapsed="0.023444">No keyword with name 'Ingresar Credenciales' found.</status>
+</test>
+<test id="s1-s2-s2-t3" name="Clave incorrecta" line="11">
+<kw name="Validar Intento De Login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.968109" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>https://www.saucedemo.com</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.968038" elapsed="0.021378"/>
+</kw>
+<kw name="Ingresar Credenciales">
+<msg time="2026-07-12T02:44:58.991874" level="FAIL">No keyword with name 'Ingresar Credenciales' found.</msg>
+<arg>${usuario}</arg>
+<arg>${clave}</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.991758" elapsed="0.000202">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<if>
+<branch type="IF" condition="'${resultado}' == 'exito'">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992227" elapsed="0.000027"/>
+</kw>
+<kw name="Agregar Producto Al Carrito">
+<status status="NOT RUN" start="2026-07-12T02:44:58.992381" elapsed="0.000021"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992117" elapsed="0.000306"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:h3[data-test='error']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992508" elapsed="0.000015"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992449" elapsed="0.000096"/>
+</branch>
+<status status="NOT RUN" start="2026-07-12T02:44:58.992084" elapsed="0.000477"/>
+</if>
+<arg>standard_user</arg>
+<arg>clave_invalida</arg>
+<arg>error</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.967834" elapsed="0.024801">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:58.967491" elapsed="0.025266">No keyword with name 'Ingresar Credenciales' found.</status>
+</test>
+<test id="s1-s2-s2-t4" name="Usuario vacio" line="12">
+<kw name="Validar Intento De Login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-12T02:44:58.994014" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>https://www.saucedemo.com</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-12T02:44:58.993710" elapsed="0.024133"/>
+</kw>
+<kw name="Ingresar Credenciales">
+<msg time="2026-07-12T02:44:59.019324" level="FAIL">No keyword with name 'Ingresar Credenciales' found.</msg>
+<arg>${usuario}</arg>
+<arg>${clave}</arg>
+<status status="FAIL" start="2026-07-12T02:44:59.019251" elapsed="0.000120">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<if>
+<branch type="IF" condition="'${resultado}' == 'exito'">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Products</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019578" elapsed="0.000021"/>
+</kw>
+<kw name="Agregar Producto Al Carrito">
+<status status="NOT RUN" start="2026-07-12T02:44:59.019716" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019480" elapsed="0.000274"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:h3[data-test='error']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019877" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019788" elapsed="0.000151"/>
+</branch>
+<status status="NOT RUN" start="2026-07-12T02:44:59.019461" elapsed="0.000499"/>
+</if>
+<arg>${EMPTY}</arg>
+<arg>secret_sauce</arg>
+<arg>error</arg>
+<status status="FAIL" start="2026-07-12T02:44:58.993198" elapsed="0.026850">No keyword with name 'Ingresar Credenciales' found.</status>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:58.992912" elapsed="0.027281">No keyword with name 'Ingresar Credenciales' found.</status>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-12T02:44:59.020665" elapsed="2.105107"/>
+</kw>
+<status status="FAIL" start="2026-07-12T02:44:57.329525" elapsed="3.796413"/>
+</suite>
+<status status="FAIL" start="2026-07-12T02:44:55.166000" elapsed="20.018000"/>
+</suite>
+<status status="FAIL" start="2026-07-12T02:44:55.132000" elapsed="16.258000"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="4" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Suites" id="s1" pass="5" fail="4" skip="0">Suites</stat>
+<stat name="Api" id="s1-s1" pass="3" fail="0" skip="0">Suites.Api</stat>
+<stat name="06 Api Tests" id="s1-s1-s1" pass="3" fail="0" skip="0">Suites.Api.06 Api Tests</stat>
+<stat name="Ui" id="s1-s2" pass="2" fail="4" skip="0">Suites.Ui</stat>
+<stat name="04 Login" id="s1-s2-s1" pass="2" fail="0" skip="0">Suites.Ui.04 Login</stat>
+<stat name="05 Login Dtt" id="s1-s2-s2" pass="0" fail="4" skip="0">Suites.Ui.05 Login Dtt</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-07-12T02:44:57.597061" level="ERROR">Error in file 'C:\Users\elpap\robotframework-labs\ui\05_login_dtt.robot' on line 3: Resource file 'login_page.resource' does not exist.</msg>
+</errors>
+</robot>
